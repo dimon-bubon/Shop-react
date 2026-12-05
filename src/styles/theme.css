@@ -1,0 +1,111 @@
+/* ===============================
+   Тема оформления: светлая и тёмная
+   ===============================
+   Весь сайт покрашен через CSS-переменные (см. :root в style.css), поэтому
+   тёмная тема — это просто другой набор значений тех же переменных.
+   Тему выбирает атрибут data-theme на <html> (ставит ThemeContext). */
+
+:root {
+  color-scheme: light;
+  --color-on-accent: #ffffff; /* цвет текста на акцентном фоне (кнопки, бейджи) */
+  --color-star-control: #858fa0; /* пустая звезда в форме отзыва: контраст ≥ 3:1 (нужно для элементов управления) */
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark; /* родные элементы браузера (полосы прокрутки, date-picker) тоже тёмные */
+
+  --color-bg: #11151c;
+  --color-text: #e8ebf1;
+  --color-muted: #9aa5b5;
+  --color-primary: #6aa6ff;
+  --color-primary-dark: #92bcff; /* при наведении в тёмной теме акцент светлеет */
+  --color-border: #2c3544;
+  --color-surface: #181e28;
+  --color-surface-accent: #1b2740;
+  --color-danger: #ff7a8a;
+  --color-success: #4cc26b;
+  --color-success-bg: #14301d;
+  --color-warning: #f0a43a;
+  --color-star: #f5a623;
+  --color-star-empty: #3a4352;
+  --color-on-accent: #0b1424; /* на светлом акценте читается тёмный текст */
+  --color-star-control: #66718a;
+}
+
+/* Выбор оценки в форме отзыва: пустые звёзды должны быть различимы на фоне */
+.form-field--rating .star-input__label {
+  color: var(--color-star-control);
+}
+
+/* Места, где в макете цвет был прописан напрямую */
+.site-logo {
+  color: var(--color-text);
+}
+
+header {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+:root[data-theme="dark"] header {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea,
+.filters-form input[type="search"],
+.filters-form input[type="number"] {
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+::placeholder {
+  color: var(--color-muted);
+  opacity: 0.8;
+}
+
+.order-dialog {
+  background-color: var(--color-bg);
+}
+
+:root[data-theme="dark"] .order-dialog {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  outline: 1px solid var(--color-border);
+}
+
+/* Картинки товаров — светлые иллюстрации; в тёмной теме слегка приглушаем */
+:root[data-theme="dark"] .product-card__img,
+:root[data-theme="dark"] .gallery__slide img,
+:root[data-theme="dark"] .gallery__thumb img,
+:root[data-theme="dark"] .cart-item__media img {
+  filter: brightness(0.88) contrast(1.03);
+}
+
+/* ===============================
+   Плавная смена темы
+   ===============================
+   Класс .theme-transition ставится на <html> только на время переключения (около полусекунды).
+   Постоянный transition на всех элементах мешал бы наведению, прокрутке и анимациям. */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease,
+    fill 0.45s ease,
+    stroke 0.45s ease,
+    box-shadow 0.45s ease,
+    outline-color 0.45s ease !important;
+}
+
+/* Тем, кто просит уменьшить анимацию, тема меняется мгновенно */
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition: none !important;
+  }
+}
