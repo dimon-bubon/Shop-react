@@ -1,0 +1,10 @@
+{
+  "name": "Ольха",
+  "phone": "+7 (800) 555-35-35",
+  "email": "hello@olkha.shop",
+  "address": "г. Москва, ул. Садовая, 12",
+  "hours": "ежедневно, 9:00–21:00",
+  "courierPrice": 300,
+  "freeDeliveryFrom": 3000,
+  "pickupPointPrice": 150
+}

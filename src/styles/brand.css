@@ -1,0 +1,293 @@
+/* ===============================
+   Фирменный стиль «Ольхи»
+   Шрифты, логотип, подвал, плитки категорий, оформление hero и карточек.
+   Цвета лежат в переменных (style.css и theme.css), здесь только форма.
+   =============================== */
+
+:root {
+  /* Системные шрифты: сайт не зависит от внешних сервисов и открывается мгновенно */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+/* Флажки и переключатели в цвет бренда (по умолчанию браузер рисует их синими) */
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--color-primary);
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+.site-logo,
+.product__price,
+.cart-summary__total strong,
+.order-summary__total,
+.stats__value {
+  font-family: var(--font-heading);
+}
+
+h1,
+h2 {
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Логотип ---------- */
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.site-logo__mark {
+  flex: none;
+  color: var(--color-primary);
+}
+
+.site-logo__tag {
+  display: none;
+  margin-left: var(--space-xs);
+  padding-left: var(--space-sm);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-muted);
+  border-left: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .site-logo__tag {
+    display: inline;
+  }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--color-surface-accent), var(--color-surface));
+  border: 1px solid var(--color-border);
+}
+
+.hero__eyebrow {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.hero__media {
+  box-shadow: 0 12px 32px rgb(38 31 26 / 0.14);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-md);
+}
+
+/* ---------- Карточки товаров ---------- */
+.product-card__title {
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.product-card {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+@media (hover: hover) {
+  .product-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgb(38 31 26 / 0.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card {
+    transition: none;
+  }
+
+  .product-card:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Плитки категорий на главной ---------- */
+.categories {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category-tile {
+  display: grid;
+  gap: var(--space-xs);
+  height: 100%;
+  padding: var(--space-md) var(--space-lg);
+  color: var(--color-text);
+  text-decoration: none;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.category-tile:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface-accent);
+}
+
+.category-tile:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.category-tile__title {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.category-tile__text {
+  color: var(--color-muted);
+}
+
+.category-tile__count {
+  margin-top: var(--space-xs);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+@media (min-width: 480px) {
+  .categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .categories {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Контакты ---------- */
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-md);
+  margin: 0 0 var(--space-lg);
+  padding: 0;
+  list-style: none;
+}
+
+.contact-cards li {
+  padding: var(--space-md) var(--space-lg);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.contact-cards__label {
+  display: block;
+  margin-bottom: var(--space-xs);
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.contact-cards__value {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.contact-cards a {
+  color: var(--color-primary);
+}
+
+/* ---------- Подвал ---------- */
+.site-footer {
+  margin-top: var(--space-xl);
+  padding: var(--space-xl) var(--page-gutter) calc(var(--space-lg) + 72px);
+  text-align: left;
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+.site-footer h2 {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.site-footer ul {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.site-footer__inner p {
+  margin: 0;
+}
+
+.site-footer__about p + p {
+  margin-top: var(--space-sm);
+}
+
+.site-footer__lead {
+  max-width: 34ch;
+  color: var(--color-muted);
+}
+
+.site-footer__bottom {
+  max-width: var(--container-width);
+  margin: var(--space-lg) auto 0;
+  padding-top: var(--space-md);
+  font-size: 14px;
+  color: var(--color-muted);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .site-footer__inner {
+    grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+    gap: var(--space-xl);
+  }
+}

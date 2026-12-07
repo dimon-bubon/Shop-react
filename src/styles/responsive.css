@@ -1,0 +1,691 @@
+/*
+  Адаптивные стили (практическое занятие №12, контрольная работа №3).
+
+  Подход: Mobile First.
+  Базовые правила ниже рассчитаны на телефон (360–430px). Всё, что нужно планшету и
+  компьютеру, добавляется медиазапросами min-width, поэтому «большие» стили не переопределяют
+  «маленькие», а надстраиваются над ними.
+
+  Файл подключается в main.jsx ПОСЛЕ style.css, theme.css и features.css, чтобы переопределять
+  базовые стили (при равной специфичности побеждает правило, которое записано позже).
+
+  Контрольные точки (breakpoints):
+    480px   — крупный телефон: кнопки форм в строку
+    640px   — карточки товаров в 2 колонки
+    768px   — планшет: меню в строку, закреплённая шапка, форма в 2 колонки
+    900px   — hero и карточка товара в 2 колонки
+    1024px  — компьютер: каталог с боковым фильтром, 3 колонки карточек
+    1200px  — hero с отдельной картинкой для широкого экрана
+
+  Содержание:
+    1. База и контейнеры      6. Каталог и боковой фильтр
+    2. Шапка и навигация      7. Изображения
+    3. Типографика            8. Формы
+    4. Hero-блок              9. Таблицы
+    5. Сетка карточек        10. Модальное окно и закреплённые элементы
+*/
+
+/* ===============================
+   1. База и контейнеры
+   =============================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--space-md); /* на телефоне шапка не закреплена */
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+picture {
+  display: block;
+}
+
+/*
+  Ширина контейнера и боковые поля страницы.
+  Все блоки (шапка, hero, секции, каталог…) берут ширину из --container-width,
+  поэтому достаточно изменить переменную. Поля задаёт --page-gutter: 16px на телефоне, 24px от 768px.
+  Горизонтальную прокрутку страницы никакими «заплатками» (overflow-x: hidden) не скрываем:
+  если она появилась, нужно искать блок, который вылезает за экран.
+*/
+:root {
+  --container-width: 1200px;
+  --page-gutter: 16px;
+}
+
+main,
+footer {
+  padding: var(--space-md) var(--page-gutter);
+}
+
+/* В подвале оставляем место под плавающие кнопки («Наверх» и чат) */
+footer {
+  padding-bottom: calc(var(--space-lg) + 72px);
+}
+
+.section {
+  margin-bottom: clamp(var(--space-lg), 5vw, var(--space-xl));
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-gutter: 24px;
+  }
+
+  main {
+    padding-block: var(--space-lg);
+  }
+}
+
+/* ===============================
+   2. Шапка и навигация
+   =============================== */
+
+/* Телефон: шапка не закреплена, чтобы не отнимать место у содержимого */
+header {
+  position: static;
+  padding: var(--space-sm) var(--page-gutter);
+}
+
+/* Кнопка «Меню» нужна только на телефоне */
+.menu-toggle {
+  min-width: 44px;
+}
+
+/* На узких экранах (до 480px) остаётся только иконка; текст «Меню» скрыт визуально, но
+   остаётся доступным именем кнопки для скринридеров */
+.menu-toggle__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  font-size: 15px;
+}
+
+.site-header__actions {
+  gap: 2px;
+}
+
+/* Самые узкие телефоны (320px): логотип чуть меньше, чтобы все кнопки поместились в одну строку */
+@media (max-width: 359px) {
+  .site-logo {
+    font-size: 18px;
+  }
+
+  .site-header__actions {
+    gap: 0;
+  }
+}
+
+@media (min-width: 480px) {
+  .menu-toggle__label {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .site-header__actions {
+    gap: var(--space-xs);
+  }
+}
+
+/* Телефон: меню скрыто, а по кнопке раскрывается колонкой */
+.site-nav {
+  display: none;
+}
+
+.site-nav--open {
+  display: block;
+}
+
+.site-nav__list {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  white-space: normal;
+}
+
+.site-nav__list a {
+  display: block;
+  padding: 12px 16px; /* высота пункта не меньше 44px — удобно нажимать пальцем */
+  font-size: 16px;
+}
+
+/* Планшет и выше: меню в строку, пункты переносятся, если не хватает места; шапка закреплена */
+@media (min-width: 768px) {
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  html {
+    scroll-padding-top: 110px; /* якоря не прячутся под закреплённой шапкой */
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .site-nav__list a {
+    padding: var(--space-sm) 10px;
+    font-size: 15px;
+  }
+}
+
+/* ===============================
+   3. Типографика
+   =============================== */
+h1 {
+  font-size: clamp(26px, 6vw, 36px);
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(22px, 4.5vw, 28px);
+  line-height: 1.2;
+}
+
+.page-title {
+  margin-top: 0;
+}
+
+/* ===============================
+   4. Hero-блок
+   =============================== */
+
+/* Телефон: одна колонка — сначала текст, ниже картинка */
+.hero {
+  padding: clamp(var(--space-lg), 5vw, 48px) clamp(var(--space-md), 4vw, 32px);
+}
+
+.hero--with-media {
+  display: grid;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.hero__content {
+  display: grid;
+  gap: var(--space-md);
+  justify-items: start;
+}
+
+.hero__content > * {
+  margin: 0;
+}
+
+.hero .hero__title {
+  font-size: clamp(28px, 7vw, 48px);
+  line-height: 1.1;
+}
+
+.hero__media {
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.hero__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* От 900px: две колонки — текст и картинка */
+@media (min-width: 900px) {
+  .hero--with-media {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
+  }
+
+  .hero__media {
+    margin-inline: 0;
+  }
+}
+
+/* ===============================
+   5. Сетка карточек
+   =============================== */
+
+/* Телефон: одна колонка */
+.products-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+/* minmax(0, 1fr) и min-width: 0 не дают длинному тексту распирать колонку */
+.product-card {
+  min-width: 0;
+}
+
+.product-card__title,
+.product-card__description {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ===============================
+   6. Каталог и боковой фильтр
+   =============================== */
+
+/* Телефон и планшет: фильтр над товарами, панель сворачивается кнопкой «Фильтры» */
+.catalog-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "filters"
+    "products";
+  gap: var(--space-md);
+}
+
+.catalog-filters {
+  padding: var(--space-sm);
+}
+
+.catalog-filters .catalog-filters__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.catalog-filters__toggle .tabs__count {
+  margin-left: var(--space-sm);
+}
+
+.catalog-filters__panel {
+  display: none;
+  margin-top: var(--space-md);
+}
+
+.catalog-filters.is-open .catalog-filters__panel {
+  display: block;
+}
+
+/* Заголовок «Фильтры» на узких экранах заменяет кнопка, поэтому он скрыт визуально */
+.catalog-filters__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Компьютер: две колонки — фильтр слева, закреплённый при прокрутке */
+@media (min-width: 1024px) {
+  .catalog-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-areas: "filters products";
+    gap: var(--space-lg);
+    align-items: start;
+  }
+
+  .catalog-filters {
+    position: sticky;
+    top: 120px; /* ниже закреплённой шапки */
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+    padding: var(--space-md);
+  }
+
+  .catalog-filters .catalog-filters__toggle {
+    display: none;
+  }
+
+  .catalog-filters__panel {
+    display: block;
+    margin-top: 0;
+  }
+
+  .catalog-filters__title {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0 0 var(--space-md);
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+}
+
+/* Карточка товара: на телефоне и планшете одна колонка */
+.product {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+
+.product__actions > * {
+  flex: 1 1 100%;
+}
+
+.product__actions .qty-stepper {
+  justify-content: space-between;
+}
+
+@media (min-width: 480px) {
+  .product__actions > * {
+    flex: 0 1 auto;
+  }
+}
+
+@media (min-width: 900px) {
+  .product {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space-xl);
+  }
+}
+
+/* ===============================
+   7. Изображения
+   =============================== */
+
+/* Картинка карточки всегда одного формата 4:3 и не искажается */
+.product-card__media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.product-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.gallery__slide img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* ===============================
+   8. Формы
+   =============================== */
+
+/* Поля не уже 44px по высоте, шрифт 16px (на iPhone так страница не «зумится» при вводе) */
+.form-field input:not([type="checkbox"]):not([type="radio"]),
+.form-field select,
+.form-field textarea,
+.filters-form input[type="search"],
+.catalog-toolbar__sort select,
+.chat__input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 16px;
+}
+
+.form-field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.catalog-toolbar__sort select {
+  width: auto;
+}
+
+/* Чекбоксы и радиокнопки: большая «зона нажатия» */
+.form-field--checkbox label,
+.choice,
+.filters-form .filters-form__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+}
+
+.form-field--checkbox input,
+.choice input,
+.filters-form .filters-form__option input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+/* Кнопки — не ниже 44px */
+.button {
+  min-height: 44px;
+}
+
+a.button,
+button.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Телефон: поля в одну колонку */
+.form-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 var(--space-md);
+}
+
+/* Телефон: кнопки друг под другом, главная — сверху */
+.form-actions {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-sm);
+}
+
+.form-actions .button {
+  width: 100%;
+}
+
+/* Страница заявки: форма над сводкой */
+.order-layout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+
+@media (min-width: 480px) {
+  .form-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .form-actions .button {
+    width: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-row--wide-first {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .order-layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: var(--space-xl);
+  }
+}
+
+/* Все нажимаемые элементы — не меньше 44×44px (рекомендация для сенсорных экранов) */
+.icon-button,
+.theme-toggle {
+  min-width: 44px;
+  height: 44px;
+}
+
+.theme-toggle {
+  width: 44px;
+}
+
+.qty-stepper button {
+  width: 44px;
+  height: 44px;
+}
+
+.tabs__button {
+  min-height: 44px;
+}
+
+.order-dialog__close {
+  width: 44px;
+  height: 44px;
+}
+
+.chat__tool,
+.chat__send {
+  width: 44px;
+  height: 44px;
+}
+
+.chat__send {
+  align-self: stretch;
+  height: auto;
+  min-height: 44px;
+}
+
+.chat__chip {
+  min-height: 44px;
+}
+
+/* ===============================
+   9. Таблицы
+   =============================== */
+
+/*
+  Таблицу оборачиваем в .table-wrapper: если ей не хватает ширины, прокручивается именно таблица,
+  а не вся страница. Таблица доставки (3 столбца) на телефоне прокручивается;
+  таблица характеристик (2 столбца) целиком помещается и просто переносит длинный текст.
+*/
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.product-table,
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table {
+  min-width: 560px;
+}
+
+.product-table th,
+.product-table td,
+.data-table th,
+.data-table td {
+  padding: 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+/* ===============================
+   10. Модальное окно и закреплённые элементы
+   =============================== */
+
+/* Окно не шире экрана (минус по 16px по краям) и прокручивается, если содержимое длинное */
+.order-dialog {
+  width: min(100% - 32px, 560px);
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+}
+
+.order-dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+/*
+  Плавающие кнопки: чат справа внизу, «Наверх» — над ним.
+  Размер не меньше 44px, поля от края: 16px на телефоне, 32px от 768px.
+*/
+.chat {
+  right: var(--space-md);
+  bottom: calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
+}
+
+.to-top {
+  right: var(--space-md);
+  bottom: calc(var(--space-md) + 56px + var(--space-sm) + env(safe-area-inset-bottom, 0px));
+  width: 48px;
+  height: 48px;
+}
+
+.toasts {
+  left: var(--space-md);
+  bottom: calc(var(--space-md) + 72px + env(safe-area-inset-bottom, 0px));
+  max-width: calc(100vw - 2 * var(--space-md));
+}
+
+@media (min-width: 768px) {
+  .chat {
+    right: 32px;
+    bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .to-top {
+    right: 32px;
+    bottom: calc(32px + 56px + var(--space-sm) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .toasts {
+    left: 32px;
+    bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  }
+}

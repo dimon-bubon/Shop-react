@@ -1,0 +1,122 @@
+[
+  {
+    "id": "coffee-ethiopia",
+    "title": "Эфиопия Иргачеффе, 250 г",
+    "category": "coffee",
+    "price": 990,
+    "oldPrice": 0,
+    "kind": "product",
+    "inStock": true,
+    "leadTime": ""
+  },
+  {
+    "id": "coffee-colombia",
+    "title": "Колумбия Уила, 250 г",
+    "category": "coffee",
+    "price": 890,
+    "oldPrice": 1090,
+    "kind": "product",
+    "inStock": true,
+    "leadTime": ""
+  },
+  {
+    "id": "coffee-kenya",
+    "title": "Кения Ньери АА, 250 г",
+    "category": "coffee",
+    "price": 1290,
+    "oldPrice": 0,
+    "kind": "product",
+    "inStock": false,
+    "leadTime": "3–5 дней"
+  },
+  {
+    "id": "tea-dahongpao",
+    "title": "Да Хун Пао, 100 г",
+    "category": "tea",
+    "price": 1190,
+    "oldPrice": 0,
+    "kind": "product",
+    "inStock": true,
+    "leadTime": ""
+  },
+  {
+    "id": "tea-sencha",
+    "title": "Сенча Яме, 100 г",
+    "category": "tea",
+    "price": 760,
+    "oldPrice": 0,
+    "kind": "product",
+    "inStock": true,
+    "leadTime": ""
+  },
+  {
+    "id": "tea-puer",
+    "title": "Шу Пуэр, блин 357 г",
+    "category": "tea",
+    "price": 1890,
+    "oldPrice": 2190,
+    "kind": "product",
+    "inStock": true,
+    "leadTime": ""
+  },
+  {
+    "id": "gear-dripper",
+    "title": "Воронка для пуровера, керамика",
+    "category": "gear",
+    "price": 1790,
+    "oldPrice": 0,
+    "kind": "product",
+    "inStock": true,
+    "leadTime": ""
+  },
+  {
+    "id": "gear-grinder",
+    "title": "Ручная кофемолка с жерновами",
+    "category": "gear",
+    "price": 3490,
+    "oldPrice": 0,
+    "kind": "product",
+    "inStock": true,
+    "leadTime": ""
+  },
+  {
+    "id": "gear-kettle",
+    "title": "Чайник с гусиной шеей, 0,9 л",
+    "category": "gear",
+    "price": 3990,
+    "oldPrice": 0,
+    "kind": "product",
+    "inStock": false,
+    "leadTime": "3–5 дней"
+  },
+  {
+    "id": "class-brew",
+    "title": "Мастер-класс «Альтернативная заварка»",
+    "category": "classes",
+    "price": 2400,
+    "oldPrice": 0,
+    "kind": "service",
+    "inStock": true,
+    "leadTime": ""
+  },
+  {
+    "id": "class-tea",
+    "title": "Чайная церемония для начинающих",
+    "category": "classes",
+    "price": 1800,
+    "oldPrice": 0,
+    "kind": "service",
+    "inStock": true,
+    "leadTime": ""
+  },
+  {
+    "id": "class-barista",
+    "title": "Курс «Домашний бариста»",
+    "category": "classes",
+    "price": 9800,
+    "oldPrice": 0,
+    "kind": "service",
+    "inStock": true,
+    "leadTime": ""
+  }
+]

@@ -1,0 +1,5 @@
+node_modules/
+
+# данные покупателей и заказов (личные данные, в репозиторий не попадают)
+server/data/store.json
+server/data/store.json.tmp

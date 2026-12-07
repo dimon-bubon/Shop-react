@@ -1,0 +1,22 @@
+{
+  "name": "olkha-shop",
+  "description": "Интернет-магазин кофе и чая «Ольха»",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "images": "node scripts/generate-images.mjs",
+    "placeholders": "node scripts/make-placeholders.mjs",
+    "export-data": "node scripts/export-data.mjs"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "sharp": "^0.33.5"
+  }
+}
