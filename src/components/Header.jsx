@@ -2,29 +2,19 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from '../router';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
-<<<<<<< HEAD
-import { withCount } from '../utils/format';
-import { AnchorLink } from './Links';
-import Logo from './Logo';
-import { CartIcon, CloseIcon, MenuIcon, UserIcon } from './Icons';
-=======
 import { useCompare } from '../hooks/useCompare';
 import { useFavorites } from '../hooks/useFavorites';
 import { withCount } from '../utils/format';
 import { AnchorLink } from './Links';
 import Logo from './Logo';
 import { CartIcon, CloseIcon, HeartIcon, MenuIcon, ScalesIcon, UserIcon } from './Icons';
->>>>>>> 4e7bd65 (Done)
 import ThemeToggle from './ThemeToggle';
 
 export default function Header() {
   const { user } = useAuth();
   const { count } = useCart();
-<<<<<<< HEAD
-=======
   const favorites = useFavorites();
   const compare = useCompare();
->>>>>>> 4e7bd65 (Done)
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -47,8 +37,6 @@ export default function Header() {
         <div className="site-header__actions">
           <ThemeToggle />
 
-<<<<<<< HEAD
-=======
           {compare.count > 0 && (
             <NavLink className="icon-button" to="/compare" aria-label={`Сравнение, товаров: ${compare.count}`}>
               <ScalesIcon />
@@ -65,7 +53,6 @@ export default function Header() {
             {favorites.count > 0 && <span className="icon-button__badge">{favorites.count}</span>}
           </NavLink>
 
->>>>>>> 4e7bd65 (Done)
           <Link
             className="icon-button"
             to="/cart"

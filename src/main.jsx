@@ -14,10 +14,7 @@ import './styles/style.css'; // базовые стили (БЭМ, CSS-пере�
 import './styles/theme.css'; // тёмная тема и плавное переключение
 import './styles/features.css'; // корзина, кабинет, чат, фильтры
 import './styles/brand.css'; // фирменный стиль: шрифты, логотип, подвал
-<<<<<<< HEAD
-=======
 import './styles/extras.css'; // избранное, сравнение, мастер отзывов
->>>>>>> 4e7bd65 (Done)
 import './styles/responsive.css'; // адаптивные стили (Mobile First) — подключаются последними
 
 // Результаты функций товара — в консоль браузера (F12 → Console)

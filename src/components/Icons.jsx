@@ -70,8 +70,6 @@ export const TrashIcon = (props) => (
     <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5" />
   </svg>
 );
-<<<<<<< HEAD
-=======
 
 export const HeartIcon = (props) => (
   <svg {...base} {...props}>
@@ -84,4 +82,3 @@ export const ScalesIcon = (props) => (
     <path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z" />
   </svg>
 );
->>>>>>> 4e7bd65 (Done)

@@ -26,15 +26,9 @@ export function LogoMark({ size = 28 }) {
 
 export default function Logo() {
   return (
-<<<<<<< HEAD
-    <Link className="site-logo" to="/">
-      <LogoMark />
-      <span>{SITE.name}</span>
-=======
     <Link className="site-logo" to="/" aria-label={SITE.name}>
       <LogoMark />
       <span className="site-logo__name">{SITE.name}</span>
->>>>>>> 4e7bd65 (Done)
       <span className="site-logo__tag">{SITE.tagline}</span>
     </Link>
   );

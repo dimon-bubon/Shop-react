@@ -3,14 +3,10 @@ import { categoryLabel } from '../data/products';
 import { useOrderDialog } from '../context/OrderDialogContext';
 import { formatPrice, getBadge } from '../utils/product';
 import { withCount } from '../utils/format';
-<<<<<<< HEAD
-import CartControl from './CartControl';
-=======
 import { useRatingStats } from '../hooks/useReviews';
 import CartControl from './CartControl';
 import CompareButton from './CompareButton';
 import FavoriteButton from './FavoriteButton';
->>>>>>> 4e7bd65 (Done)
 import { RatingValue, Stars } from './Rating';
 import ResponsiveImage, { SIZES } from './ResponsiveImage';
 import Stock from './Stock';
@@ -26,23 +22,17 @@ export default function ProductCard({ product, orderMode = 'dialog', headingLeve
   const orderLabel = isService ? 'Записаться' : 'Заказать';
   const modifier = product.oldPrice ? ' product-card--discount' : '';
   const badge = getBadge(product);
-<<<<<<< HEAD
-=======
   const stats = useRatingStats(product);
->>>>>>> 4e7bd65 (Done)
 
   return (
     <article className={`product-card${modifier}`}>
       {badge && <span className={`product-card__badge product-card__badge--${badge.type}`}>{badge.text}</span>}
 
-<<<<<<< HEAD
-=======
       <div className="product-card__tools">
         <FavoriteButton product={product} />
         <CompareButton product={product} />
       </div>
 
->>>>>>> 4e7bd65 (Done)
       <div className="product-card__media">
         <ResponsiveImage
           className="product-card__img"
@@ -58,21 +48,12 @@ export default function ProductCard({ product, orderMode = 'dialog', headingLeve
       </Heading>
 
       <p className="product-card__rating">
-<<<<<<< HEAD
-        <Stars value={product.rating} />
-        <span className="product-card__rating-value">
-          <RatingValue value={product.rating} />
-        </span>
-        <span className="product-card__rating-count">
-          ({withCount(product.reviewsCount, ['отзыв', 'отзыва', 'отзывов'])})
-=======
         <Stars value={stats.rating} />
         <span className="product-card__rating-value">
           <RatingValue value={stats.rating} />
         </span>
         <span className="product-card__rating-count">
           ({withCount(stats.count, ['отзыв', 'отзыва', 'отзывов'])})
->>>>>>> 4e7bd65 (Done)
         </span>
       </p>
 
