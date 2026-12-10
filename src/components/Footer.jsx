@@ -1,7 +1,7 @@
 import { Link } from '../router';
-import { CATEGORIES } from '../data/products';
 import { SITE } from '../data/site';
 import { LogoMark } from './Logo';
+import Messengers from './Messengers';
 
 export default function Footer() {
   return (
@@ -17,37 +17,37 @@ export default function Footer() {
           </p>
         </div>
 
-        <nav aria-label="Каталог в подвале">
-          <h2>Каталог</h2>
-          <ul>
-            {CATEGORIES.map((category) => (
-              <li key={category.id}>
-                <Link to="/catalog" state={{ category: category.id }}>
-                  {category.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
         <nav aria-label="Информация в подвале">
           <h2>Покупателям</h2>
           <ul>
-            <li><Link to="/about">О нас</Link></li>
+            <li><Link to="/catalog">Каталог</Link></li>
             <li><Link to="/delivery">Доставка и оплата</Link></li>
+            <li><Link to="/about">О нас</Link></li>
             <li><Link to="/contacts">Контакты</Link></li>
-            <li><Link to="/account">Личный кабинет</Link></li>
           </ul>
         </nav>
 
         <div>
           <h2>Контакты</h2>
-          <ul>
-            <li><a href={SITE.phoneHref}>{SITE.phone}</a></li>
-            <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-            <li>{SITE.address}</li>
-            <li>{SITE.hours}</li>
+          <ul className="footer-contacts">
+            <li>
+              <span className="footer-contacts__label">Адрес</span>
+              {SITE.address}
+            </li>
+            <li>
+              <span className="footer-contacts__label">Телефон</span>
+              <a href={SITE.phoneHref}>{SITE.phone}</a>
+            </li>
+            <li>
+              <span className="footer-contacts__label">Время работы</span>
+              {SITE.hours}
+            </li>
+            <li>
+              <span className="footer-contacts__label">Почта</span>
+              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </li>
           </ul>
+          <Messengers className="messengers--footer" />
         </div>
       </div>
 

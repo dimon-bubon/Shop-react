@@ -5,7 +5,6 @@ import { useCart } from '../context/CartContext';
 import { useCompare } from '../hooks/useCompare';
 import { useFavorites } from '../hooks/useFavorites';
 import { withCount } from '../utils/format';
-import { AnchorLink } from './Links';
 import Logo from './Logo';
 import { CartIcon, CloseIcon, HeartIcon, MenuIcon, ScalesIcon, UserIcon } from './Icons';
 import ThemeToggle from './ThemeToggle';
@@ -91,7 +90,6 @@ export default function Header() {
             <li><NavLink to="/about">О нас</NavLink></li>
             <li><NavLink to="/delivery">Доставка и оплата</NavLink></li>
             <li><NavLink to="/contacts">Контакты</NavLink></li>
-            <li><AnchorLink anchor="faq">Вопросы и ответы</AnchorLink></li>
           </ul>
         </nav>
       </div>

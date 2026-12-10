@@ -15,6 +15,14 @@ export const SITE = {
   hours: 'ежедневно, 9:00–21:00',
   year: 2026,
 
+  // Мессенджеры и соцсети — подставьте ссылки вашего магазина
+  telegramUrl: 'https://t.me/olkha_shop',
+  vkUrl: 'https://vk.com/olkha_shop',
+  maxUrl: 'https://max.ru/olkha_shop',
+
+  // Яндекс Карты: iframe-виджет и ссылка «Открыть в Яндекс Картах»
+  mapQuery: 'Москва, Садовая улица, 12',
+
   // Доставка и оплата
   courierPrice: 300, // курьер по Москве, руб.
   freeDeliveryFrom: 3000, // бесплатная доставка от суммы заказа, руб.

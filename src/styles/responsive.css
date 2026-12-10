@@ -279,11 +279,11 @@ h2 {
    5. Сетка карточек
    =============================== */
 
-/* Телефон: одна колонка */
+/* Телефон: две колонки (карточки компактные — см. extras.css) */
 .products-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-md);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
 }
 
 /* minmax(0, 1fr) и min-width: 0 не дают длинному тексту распирать колонку */
@@ -298,7 +298,6 @@ h2 {
 
 @media (min-width: 640px) {
   .products-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-lg);
   }
 }
