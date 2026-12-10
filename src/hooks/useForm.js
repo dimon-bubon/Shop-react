@@ -71,6 +71,22 @@ export function useForm({ initialValues, rules, masks = {}, onSubmit }) {
     onSubmit(values);
   };
 
+<<<<<<< HEAD
+=======
+  // Проверка только части полей — для пошаговых форм (мастер отзыва).
+  // Возвращает true, если всё верно; иначе подсвечивает ошибки и ставит фокус на первое неверное поле.
+  const validateFields = (names) => {
+    const next = {};
+    names.forEach((name) => {
+      next[name] = validateField(rules[name], values[name], values);
+    });
+    setErrors((prev) => ({ ...prev, ...next }));
+    const firstInvalid = names.find((name) => next[name]);
+    if (firstInvalid) formRef.current?.querySelector(`[name="${firstInvalid}"]`)?.focus();
+    return !firstInvalid;
+  };
+
+>>>>>>> 4e7bd65 (Done)
   const reset = useCallback(
     (nextValues = initialValues) => {
       setValues(nextValues);
@@ -79,5 +95,9 @@ export function useForm({ initialValues, rules, masks = {}, onSubmit }) {
     [initialValues]
   );
 
+<<<<<<< HEAD
   return { values, errors, setField, handleChange, handleBlur, handleSubmit, reset, formRef };
+=======
+  return { values, errors, setField, handleChange, handleBlur, handleSubmit, validateFields, reset, formRef };
+>>>>>>> 4e7bd65 (Done)
 }

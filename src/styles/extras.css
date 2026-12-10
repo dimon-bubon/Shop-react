@@ -1,0 +1,324 @@
+/* ===============================
+   Новые возможности: избранное, сравнение, мастер отзывов,
+   «недавно смотрели». Цвета — только через переменные темы.
+   =============================== */
+
+/* ---------- Кнопки-значки на карточке ---------- */
+.product-card {
+  position: relative;
+}
+
+.product-card__tools {
+  position: absolute;
+  top: calc(var(--space-md) + var(--space-sm));
+  right: calc(var(--space-md) + var(--space-sm));
+  z-index: 2;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.round-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: var(--color-primary);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.round-button:hover {
+  border-color: var(--color-primary);
+}
+
+.round-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.round-button--on {
+  color: var(--color-on-accent);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.round-button--fav.round-button--on svg,
+.tool-button--on svg {
+  fill: currentColor;
+}
+
+.product__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.tool-button--on {
+  border-color: var(--color-primary);
+}
+
+.link-button {
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  color: var(--color-primary);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-button--danger {
+  color: var(--color-danger);
+}
+
+/* ---------- Избранное и сравнение ---------- */
+.fav-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.fav-toolbar p {
+  margin: 0;
+}
+
+.compare__hint {
+  color: var(--color-muted);
+}
+
+.compare-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: var(--space-sm) var(--space-md);
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid var(--color-border);
+}
+
+.compare-table thead th {
+  display: table-cell;
+  font-weight: 700;
+}
+
+.compare-table thead th > * {
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+.compare-table tbody th {
+  width: 150px;
+  background-color: var(--color-surface);
+}
+
+.compare-table__media {
+  width: 120px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.compare-table__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Недавно смотрели ---------- */
+.recent__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.recent__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent-card {
+  display: grid;
+  gap: var(--space-xs);
+  height: 100%;
+  padding: var(--space-sm);
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+}
+
+.recent-card:hover .recent-card__title {
+  text-decoration: underline;
+}
+
+.recent-card__media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.recent-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.recent-card__title {
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.recent-card__price {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+@media (min-width: 768px) {
+  .recent__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Отзывы: фильтр и свой отзыв ---------- */
+.reviews__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-md);
+}
+
+.reviews__control {
+  display: grid;
+  gap: var(--space-xs);
+  font-size: 14px;
+}
+
+.reviews__control select {
+  min-height: 40px;
+  padding: 0 var(--space-sm);
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.reviews__shown {
+  margin: 0 0 0 auto;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.review--mine {
+  border-color: var(--color-primary);
+}
+
+.review__own {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.review__actions {
+  margin: 0;
+}
+
+/* ---------- Мастер отзыва ---------- */
+.wizard__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin: 0 0 var(--space-md);
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.wizard__step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.wizard__num {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+}
+
+.wizard__step.is-current {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.wizard__step.is-current .wizard__num,
+.wizard__step.is-done .wizard__num {
+  color: var(--color-on-accent);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.wizard__title {
+  margin: 0 0 var(--space-md);
+  font-size: 18px;
+}
+
+.wizard__title:focus {
+  outline: none;
+}
+
+.wizard__rating-word {
+  margin: var(--space-xs) 0 0;
+  font-weight: 700;
+}
+
+.wizard__preview-label {
+  margin: var(--space-md) 0 var(--space-sm);
+  color: var(--color-muted);
+}
+
+.wizard__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+/* ---------- Узкие экраны: в шапке теперь больше значков ---------- */
+@media (max-width: 420px) {
+  .site-header__actions .icon-button {
+    min-width: 36px;
+    padding: 0 6px;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-logo__name {
+    display: none; /* остаётся знак-листок; у ссылки есть aria-label */
+  }
+}

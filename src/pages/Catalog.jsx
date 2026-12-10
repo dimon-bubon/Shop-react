@@ -4,13 +4,23 @@ import Breadcrumbs from '../components/Breadcrumbs';
 import ProductCard from '../components/ProductCard';
 import { CATEGORIES, PRICE_RANGES, categoryLabel, products } from '../data/products';
 import { usePageTitle } from '../hooks/usePageTitle';
+<<<<<<< HEAD
 import { getProductStatus } from '../utils/product';
+=======
+import { useAllReviews } from '../hooks/useReviews';
+import { getProductStatus } from '../utils/product';
+import { ratingStats } from '../utils/reviews';
+>>>>>>> 4e7bd65 (Done)
 
 const SORTS = {
   default: { label: 'По умолчанию', compare: null },
   'price-asc': { label: 'Сначала дешевле', compare: (a, b) => a.price - b.price },
   'price-desc': { label: 'Сначала дороже', compare: (a, b) => b.price - a.price },
+<<<<<<< HEAD
   rating: { label: 'По рейтингу', compare: (a, b) => b.rating - a.rating || b.reviewsCount - a.reviewsCount },
+=======
+  rating: { label: 'По рейтингу', compare: (a, b, stat) => stat(b).rating - stat(a).rating || stat(b).count - stat(a).count },
+>>>>>>> 4e7bd65 (Done)
   title: { label: 'По названию', compare: (a, b) => a.title.localeCompare(b.title, 'ru') },
 };
 
@@ -39,6 +49,10 @@ export default function Catalog() {
   // Ссылки с главной и из подвала открывают каталог сразу с нужной категорией (state.category)
   const [filters, setFilters] = useState(() => ({ ...INITIAL, category: location.state?.category ?? 'all' }));
   const [filtersOpen, setFiltersOpen] = useState(false); // на телефоне и планшете панель свёрнута
+<<<<<<< HEAD
+=======
+  const [allReviews] = useAllReviews(); // оценки покупателей влияют на сортировку по рейтингу
+>>>>>>> 4e7bd65 (Done)
   const set = (patch) => setFilters((prev) => ({ ...prev, ...patch }));
 
   // Если каталог уже открыт, а пользователь нажал ссылку на категорию — применяем её
@@ -58,8 +72,14 @@ export default function Catalog() {
   const visible = useMemo(() => {
     const list = products.filter((product) => matches(product, filters));
     const { compare } = SORTS[filters.sort];
+<<<<<<< HEAD
     return compare ? [...list].sort(compare) : list;
   }, [filters]);
+=======
+    const stat = (product) => ratingStats(product, allReviews?.[product.id] ?? []);
+    return compare ? [...list].sort((a, b) => compare(a, b, stat)) : list;
+  }, [filters, allReviews]);
+>>>>>>> 4e7bd65 (Done)
 
   const countFor = (skip, test) =>
     products.filter((product) => matches(product, filters, skip) && test(product)).length;

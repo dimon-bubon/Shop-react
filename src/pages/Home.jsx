@@ -1,6 +1,10 @@
 import { Link } from '../router';
 import { AnchorLink } from '../components/Links';
 import ProductCard from '../components/ProductCard';
+<<<<<<< HEAD
+=======
+import RecentlyViewed from '../components/RecentlyViewed';
+>>>>>>> 4e7bd65 (Done)
 import { CATEGORIES, getProduct, products } from '../data/products';
 import { SITE } from '../data/site';
 import { usePageTitle } from '../hooks/usePageTitle';
@@ -160,6 +164,11 @@ export default function Home() {
         </p>
       </section>
 
+<<<<<<< HEAD
+=======
+      <RecentlyViewed />
+
+>>>>>>> 4e7bd65 (Done)
       <section className="section" id="advantages">
         <h2>Почему «{SITE.name}»</h2>
 
